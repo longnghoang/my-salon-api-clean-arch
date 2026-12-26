@@ -1,0 +1,38 @@
+@MySalon.WebApi_HostAddress = http://localhost:5000
+
+### List all customers
+GET {{MySalon.WebApi_HostAddress}}/api/customers
+Accept: application/json
+
+### Create a customer
+POST {{MySalon.WebApi_HostAddress}}/api/customers
+Content-Type: application/json
+
+{
+  "fullName": "Jane Doe",
+  "mobile": "0901234567",
+  "email": "jane.doe@example.com",
+  "address": "123 Main St",
+  "birthDay": "1995-04-12T00:00:00",
+  "note": "VIP regular"
+}
+
+### Get customer by ID
+GET {{MySalon.WebApi_HostAddress}}/api/customers/1
+Accept: application/json
+
+### Update a customer
+PUT {{MySalon.WebApi_HostAddress}}/api/customers/1
+Content-Type: application/json
+
+{
+  "fullName": "Jane Doe Updated",
+  "mobile": "0907654321",
+  "email": "jane.updated@example.com",
+  "address": "456 Oak Ave",
+  "birthDay": "1995-04-12T00:00:00",
+  "note": "Prefers afternoon slots"
+}
+
+### Delete a customer
+DELETE {{MySalon.WebApi_HostAddress}}/api/customers/1
