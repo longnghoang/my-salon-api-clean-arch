@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using MySalon.Application.Abstractions.Messaging;
 using MySalon.Application.Common;
+using MySalon.Application.Common.Pagination;
 using MySalon.Application.Customers;
 using MySalon.Application.Customers.Commands.CreateCustomer;
 using MySalon.Application.Customers.Commands.DeleteCustomer;
 using MySalon.Application.Customers.Commands.UpdateCustomer;
+using MySalon.Application.Customers.Queries.GetCursorPagingCustomers;
 using MySalon.Application.Customers.Queries.GetCustomerById;
 using MySalon.Application.Customers.Queries.GetCustomers;
 using MySalon.WebApi.Contracts.Customers;
@@ -16,6 +18,7 @@ namespace MySalon.WebApi.Controllers;
 public sealed class CustomersController(
     IQueryHandler<GetCustomersQuery, IReadOnlyList<CustomerDto>> getCustomersHandler,
     IQueryHandler<GetCustomerByIdQuery, Result<CustomerDto>> getCustomerByIdHandler,
+    IQueryHandler<GetCursorPagingCustomersQuery, Result<CursorPaginatedResult<CustomerDto>>> getCursorPagingCustomersHandler,
     ICommandHandler<CreateCustomerCommand, Result<CustomerDto>> createCustomerHandler,
     ICommandHandler<UpdateCustomerCommand, Result<CustomerDto>> updateCustomerHandler,
     ICommandHandler<DeleteCustomerCommand, Result> deleteCustomerHandler)
@@ -26,6 +29,21 @@ public sealed class CustomersController(
     {
         var customers = await getCustomersHandler.HandleAsync(new GetCustomersQuery(), cancellationToken);
         return Ok(customers);
+    }
+
+    [HttpGet("cursor")]
+    public async Task<ActionResult<CursorPaginatedResult<CustomerDto>>> GetCursorPaging(
+        [FromQuery] GetCursorCustomersRequest request,
+        CancellationToken cancellationToken)
+    {
+        var query = new GetCursorPagingCustomersQuery(
+            request.SearchText,
+            request.PageSize,
+            request.Before,
+            request.After);
+
+        var result = await getCursorPagingCustomersHandler.HandleAsync(query, cancellationToken);
+        return result.IsSuccess ? Ok(result.Value) : ToProblemResult(result.Error!);
     }
 
     [HttpGet("{id:long}")]

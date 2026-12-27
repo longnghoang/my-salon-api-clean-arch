@@ -36,3 +36,11 @@ Content-Type: application/json
 
 ### Delete a customer
 DELETE {{MySalon.WebApi_HostAddress}}/api/customers/1
+
+### Cursor pagination (first page)
+GET {{MySalon.WebApi_HostAddress}}/api/customers/cursor?pageSize=10
+Accept: application/json
+
+### Cursor pagination with search
+GET {{MySalon.WebApi_HostAddress}}/api/customers/cursor?searchText=Jane&pageSize=10
+Accept: application/json

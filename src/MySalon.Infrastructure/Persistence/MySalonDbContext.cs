@@ -9,6 +9,11 @@ public sealed class MySalonDbContext(DbContextOptions<MySalonDbContext> options)
 {
     public DbSet<Customer> Customers => Set<Customer>();
 
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        return base.SaveChangesAsync(cancellationToken);
+    }
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MySalonDbContext).Assembly);
